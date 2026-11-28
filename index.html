@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e94d91">
+  <title>Amelia Flower Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#" onclick="showPage('home')">
+    <span class="brand-icon">🌷</span>
+    <span>
+      <b>Amelia</b>
+      <small>FLOWER SHOP</small>
+    </span>
+  </a>
+
+  <nav>
+    <button onclick="showPage('home')">Beranda</button>
+    <button onclick="showPage('catalog')">Katalog</button>
+    <button onclick="showPage('cart')">
+      🛒 Keranjang <span id="cartCount">0</span>
+    </button>
+    <button id="accountBtn" onclick="showPage('login')">
+      Login
+    </button>
+  </nav>
+</header>
+
+<main>
+
+<!-- BERANDA -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">BUNGA SEGAR • MOMEN ISTIMEWA</p>
+      <h1>Rangkai Kebahagiaan<br>bersama Amelia</h1>
+      <p>
+        Temukan rangkaian bunga cantik
+        untuk orang tersayang.
+      </p>
+      <button class="primary"
+        onclick="showPage('catalog')">
+        Belanja Sekarang →
+      </button>
+    </div>
+    <div class="hero-flower">💐</div>
+  </div>
+
+  <h2 class="section-title">
+    ♡ Pilihan Bunga Favorit ♡
+  </h2>
+
+  <div id="homeProducts" class="product-grid"></div>
+</section>
+
+<!-- KATALOG -->
+<section id="catalog" class="page">
+  <h1 class="section-title">Katalog Bunga</h1>
+
+  <input
+    id="searchBox"
+    class="search"
+    placeholder="Cari nama bunga..."
+    oninput="renderProducts()">
+
+  <div id="catalogProducts" class="product-grid"></div>
+</section>
+
+<!-- KERANJANG -->
+<section id="cart" class="page">
+  <h1 class="section-title">
+    🛒 Keranjang Belanja
+  </h1>
+
+  <div id="cartContent"></div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout" class="page">
+  <h1 class="section-title">Formulir Belanja</h1>
+
+  <div class="panel checkout-panel">
+    <form id="checkoutForm">
+
+      <label>Nama Lengkap
+        <input id="buyerName"
+          required
+          placeholder="Nama pemesan">
+      </label>
+
+      <label>Nomor WhatsApp
+        <input id="buyerPhone"
+          required
+          placeholder="08xxxxxxxxxx">
+      </label>
+
+      <label>Alamat Pengiriman
+        <textarea id="buyerAddress"
+          required
+          placeholder="Alamat lengkap"></textarea>
+      </label>
+
+      <label>Metode Pembayaran
+        <select id="payment">
+          <option>Transfer bank</option>
+          <option>QRIS</option>
+          <option>Bayar di tempat (COD)</option>
+        </select>
+      </label>
+
+      <div id="checkoutSummary"></div>
+
+      <button class="primary" type="submit">
+        Buat Pesanan
+      </button>
+
+    </form>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="page">
+
+  <div class="login-wrap">
+
+    <div class="logo-large">
+      🌷
+      <strong>Amelia</strong>
+      <small>FLOWER SHOP</small>
+    </div>
+
+    <h1>Masuk Akun</h1>
+    <p>Silakan login sebagai admin atau pelanggan.</p>
+
+    <form id="loginForm">
+
+      <label>Masuk Sebagai
+        <select id="loginRole">
+          <option value="customer">Pelanggan</option>
+          <option value="admin">Admin</option>
+        </select>
+      </label>
+
+      <label>Username
+        <input id="loginUser"
+          required
+          placeholder="Username">
+      </label>
+
+      <label>Password
+        <input id="loginPass"
+          type="password"
+          required
+          placeholder="Password">
+      </label>
+
+      <button class="primary" type="submit">
+        Login
+      </button>
+
+    </form>
+
+    <p class="hint">
+      Demo admin: admin / amelia123
+      <br>
+      Demo pelanggan: pelanggan / bunga123
+    </p>
+
+  </div>
+</section>
+
+<!-- DASHBOARD ADMIN -->
+<section id="admin" class="page">
+
+  <div class="admin-head">
+    <div>
+      <p class="eyebrow">AREA PENGELOLA TOKO</p>
+      <h1>Dashboard Admin</h1>
+    </div>
+
+    <button class="outline" onclick="logout()">
+      Logout
+    </button>
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      🌸
+      <b id="statProducts">0</b>
+      <small>Total Produk</small>
+    </div>
+
+    <div class="stat">
+      🛍️
+      <b id="statOrders">0</b>
+      <small>Total Pesanan</small>
+    </div>
+
+    <div class="stat">
+      💰
+      <b id="statRevenue">Rp0</b>
+      <small>Total Pesanan</small>
+    </div>
+
+  </div>
+
+  <div class="admin-grid">
+
+    <!-- KELOLA PRODUK -->
+    <div class="panel">
+
+      <h2>Kelola Produk Bunga</h2>
+
+      <form id="productForm" class="product-form">
+
+        <input type="hidden" id="editId">
+
+        <label>Nama Bunga
+          <input id="pName"
+            required
+            placeholder="Nama produk">
+        </label>
+
+        <label>Harga (Rp)
+          <input id="pPrice"
+            type="number"
+            min="1"
+            required>
+        </label>
+
+        <label>Varian Bunga
+          <input id="pVariants"
+            required
+            placeholder="Pink, Putih, Merah">
+        </label>
+
+        <label>Stok
+          <input id="pStock"
+            type="number"
+            min="0"
+            value="10"
+            required>
+        </label>
+
+        <label>Emoji/Fot o Sederhana
+          <input id="pEmoji"
+            maxlength="4"
+            value="💐">
+        </label>
+
+        <button class="primary" type="submit">
+          Simpan Produk
+        </button>
+
+        <button type="button"
+          class="outline"
+          onclick="resetProductForm()">
+          Batal
+        </button>
+
+      </form>
+
+      <div id="adminProducts"></div>
+
+    </div>
+
+    <!-- DAFTAR PESANAN -->
+    <div class="panel">
+      <h2>Daftar Pesanan</h2>
+      <div id="adminOrders"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PESANAN BERHASIL -->
+<section id="success" class="page">
+
+  <div class="success panel">
+    <div>💗</div>
+
+    <h1>Terima Kasih!</h1>
+
+    <p>
+      Pesanan berhasil dibuat.
+      Admin Amelia Flower Shop akan
+      menindaklanjuti pesananmu.
+    </p>
+
+    <button class="primary"
+      onclick="showPage('catalog')">
+      Kembali Belanja
+    </button>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  © 2026 Amelia Flower Shop ·
+  <i>Bunga indah untuk momen spesialmu</i>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
